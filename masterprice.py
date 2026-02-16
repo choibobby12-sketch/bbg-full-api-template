@@ -3,7 +3,7 @@ masterprice.py
 ==============
 Tiny helper for pulling a single "master" price from Bloomberg using xbbg.
 
-Default: print the latest available PX_LAST for TZT1 (TTF) as of today.
+Default: print the latest available PX_LAST for SPX Index as of today.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import datetime as dt
 from xbbg import blp
 
 
-DEFAULT_TICKER = "TZT1 Comdty"
+DEFAULT_TICKER = "SPX Index"
 DEFAULT_FIELD = "PX_LAST"
 
 
