@@ -1,0 +1,154 @@
+Category,Mnemonic,Description,Data Type,Notes
+# ==================== PRICING ====================
+Pricing,PX_LAST,Last Price,Float,Most recent trade price
+Pricing,PX_BID,Bid Price,Float,Current best bid
+Pricing,PX_ASK,Ask Price,Float,Current best ask
+Pricing,PX_MID,Mid Price,Float,(Bid + Ask) / 2
+Pricing,PX_OPEN,Open Price,Float,Opening price for the session
+Pricing,PX_HIGH,High Price,Float,Session high
+Pricing,PX_LOW,Low Price,Float,Session low
+Pricing,PX_CLOSE_1D,Previous Close,Float,Prior day close
+Pricing,LAST_PRICE,Last Price (streaming),Float,Same as PX_LAST for subscriptions
+Pricing,BID,Bid (streaming),Float,Streaming bid
+Pricing,ASK,Ask (streaming),Float,Streaming ask
+Pricing,MID,Mid (streaming),Float,Streaming mid
+Pricing,OPEN,Open (streaming),Float,Streaming open
+Pricing,HIGH,High (streaming),Float,Streaming high
+Pricing,LOW,Low (streaming),Float,Streaming low
+Pricing,VOLUME,Volume,Integer,Total volume traded in session
+Pricing,PX_VOLUME,Volume,Integer,Same as VOLUME
+Pricing,VWAP,Volume Weighted Average Price,Float,VWAP for the day
+Pricing,EQY_WEIGHTED_AVG_PX,Equity VWAP,Float,VWAP with override support (VWAP_Dt)
+Pricing,NUM_TRADES,Number of Trades,Integer,Total trades in session
+Pricing,TURNOVER,Turnover,Float,Total value traded
+Pricing,PX_SETTLE,Settlement Price,Float,For futures/options
+Pricing,PX_LAST_EOD,End-of-Day Last Price,Float,Official EOD price
+# ==================== HISTORICAL PRICING ====================
+Historical,PX_LAST,Last Price (historical),Float,Use with BDH/HistoricalDataRequest
+Historical,OPEN,Open (historical),Float,Historical open
+Historical,HIGH,High (historical),Float,Historical high
+Historical,LOW,Low (historical),Float,Historical low
+Historical,VOLUME,Volume (historical),Integer,Historical volume
+Historical,PX_VOLUME,Volume (historical),Integer,Historical volume
+Historical,TOT_RETURN_INDEX_GROSS_DVDS,Total Return Index,Float,Gross dividends included
+Historical,TOT_RETURN_INDEX_NET_DVDS,Total Return Index Net,Float,Net dividends
+Historical,CHG_PCT_1D,1-Day Change %,Float,Daily percentage change
+Historical,CHG_NET_1D,1-Day Net Change,Float,Daily absolute change
+# ==================== FUNDAMENTALS ====================
+Fundamentals,BEST_EPS,Bloomberg Consensus EPS,Float,Analyst consensus
+Fundamentals,IS_EPS,Basic EPS,Float,From income statement
+Fundamentals,TRAIL_12M_EPS,Trailing 12M EPS,Float,Last 4 quarters
+Fundamentals,BEST_PE_RATIO,Consensus P/E Ratio,Float,Based on consensus EPS
+Fundamentals,PE_RATIO,P/E Ratio,Float,Price / EPS
+Fundamentals,PX_TO_BOOK_RATIO,Price to Book,Float,Price / Book value per share
+Fundamentals,PX_TO_SALES_RATIO,Price to Sales,Float,Price / Sales per share
+Fundamentals,RETURN_COM_EQY,Return on Equity,Float,ROE %
+Fundamentals,RETURN_ON_ASSET,Return on Assets,Float,ROA %
+Fundamentals,CUR_MKT_CAP,Market Cap,Float,Current market capitalization
+Fundamentals,ENTERPRISE_VALUE,Enterprise Value,Float,Market cap + debt - cash
+Fundamentals,EBITDA,EBITDA,Float,Earnings before interest/tax/depreciation/amortization
+Fundamentals,SALES_REV_TURN,Revenue,Float,Total revenue
+Fundamentals,NET_INCOME,Net Income,Float,Bottom line
+Fundamentals,CF_FREE_CASH_FLOW,Free Cash Flow,Float,Operating CF - CapEx
+Fundamentals,TOT_DEBT_TO_TOT_EQY,Debt to Equity,Float,Total debt / Total equity
+Fundamentals,TOT_DEBT_TO_TOT_ASSET,Debt to Assets,Float,Total debt / Total assets
+Fundamentals,GROSS_MARGIN,Gross Margin,Float,Gross margin %
+Fundamentals,OPER_MARGIN,Operating Margin,Float,Operating margin %
+Fundamentals,PROF_MARGIN,Profit Margin,Float,Net profit margin %
+# ==================== DIVIDENDS ====================
+Dividends,DVD_PAYOUT_RATIO,Dividend Payout Ratio,Float,Dividends / Earnings
+Dividends,EQY_DVD_YLD_IND,Indicated Dividend Yield,Float,Annual dividend / Price
+Dividends,DVD_SH_LAST,Last Dividend Per Share,Float,Most recent dividend
+Dividends,EQY_DVD_YLD_12M,Trailing 12M Div Yield,Float,12-month trailing yield
+Dividends,DVD_HIST_ALL,Dividend History (bulk),Bulk,Use with BDS - returns array
+Dividends,DVD_EX_DT,Ex-Dividend Date,Date,Next ex-div date
+# ==================== VOLATILITY & RISK ====================
+Risk,VOLATILITY_10D,10-Day Volatility,Float,Historical vol (10-day)
+Risk,VOLATILITY_20D,20-Day Volatility,Float,Historical vol (20-day)
+Risk,VOLATILITY_30D,30-Day Volatility,Float,Historical vol (30-day)
+Risk,VOLATILITY_60D,60-Day Volatility,Float,Historical vol (60-day)
+Risk,VOLATILITY_90D,90-Day Volatility,Float,Historical vol (90-day)
+Risk,VOLATILITY_180D,180-Day Volatility,Float,Historical vol (180-day)
+Risk,VOLATILITY_260D,260-Day Volatility,Float,Historical vol (1-year)
+Risk,BETA_RAW_OVERRIDABLE,Beta (raw),Float,Raw beta vs benchmark
+Risk,BETA_ADJ_OVERRIDABLE,Beta (adjusted),Float,Adjusted beta
+Risk,CUR_ATM_IMPLIED_VOL,Current ATM Implied Vol,Float,For options
+Risk,IVOL_MID,Implied Volatility Mid,Float,Mid implied vol
+Risk,SHARPE_RATIO,Sharpe Ratio,Float,Risk-adjusted return
+# ==================== SECURITY IDENTIFIERS ====================
+Identifiers,SECURITY_NAME,Security Name,String,Short name
+Identifiers,LONG_COMP_NAME,Long Company Name,String,Full company name
+Identifiers,TICKER,Ticker,String,Ticker symbol
+Identifiers,ID_ISIN,ISIN,String,International Securities Identification Number
+Identifiers,ID_CUSIP,CUSIP,String,CUSIP identifier
+Identifiers,ID_SEDOL1,SEDOL,String,SEDOL identifier
+Identifiers,ID_BB_UNIQUE,Bloomberg Unique ID,String,Unique Bloomberg ID
+Identifiers,ID_BB_GLOBAL,Bloomberg Global ID (FIGI),String,Financial Instrument Global Identifier
+Identifiers,EXCH_CODE,Exchange Code,String,Exchange identifier
+Identifiers,COUNTRY_ISO,Country ISO Code,String,2-letter country code
+Identifiers,CRNCY,Currency,String,Trading currency
+# ==================== CLASSIFICATION ====================
+Classification,GICS_SECTOR_NAME,GICS Sector,String,e.g. Information Technology
+Classification,GICS_INDUSTRY_GROUP_NAME,GICS Industry Group,String,e.g. Semiconductors & Equipment
+Classification,GICS_INDUSTRY_NAME,GICS Industry,String,e.g. Semiconductors
+Classification,GICS_SUB_INDUSTRY_NAME,GICS Sub-Industry,String,e.g. Semiconductors
+Classification,INDUSTRY_SECTOR,Industry Sector,String,Bloomberg sector
+Classification,INDUSTRY_GROUP,Industry Group,String,Bloomberg industry group
+Classification,MARKET_SECTOR_DES,Market Sector,String,Equity / Corp / Govt / etc.
+Classification,SECURITY_TYP,Security Type,String,Common Stock / Bond / etc.
+# ==================== FIXED INCOME ====================
+FixedIncome,YLD_YTM_MID,Yield to Maturity Mid,Float,Mid YTM
+FixedIncome,YLD_YTM_BID,Yield to Maturity Bid,Float,Bid YTM
+FixedIncome,YLD_YTM_ASK,Yield to Maturity Ask,Float,Ask YTM
+FixedIncome,YAS_MOD_DUR,Modified Duration,Float,Interest rate sensitivity
+FixedIncome,DUR_ADJ_MID,Adjusted Duration Mid,Float,Adjusted duration
+FixedIncome,CONVEXITY,Convexity,Float,Second-order rate sensitivity
+FixedIncome,CPN,Coupon Rate,Float,Bond coupon rate
+FixedIncome,MATURITY,Maturity Date,Date,Bond maturity date
+FixedIncome,NXT_CPN_DT,Next Coupon Date,Date,Next coupon payment date
+FixedIncome,PAR_AMT,Par Amount,Float,Face value
+FixedIncome,PAYMENT_RANK,Payment Rank,String,Senior / Subordinated
+FixedIncome,RTG_SP,S&P Rating,String,e.g. AAA / AA+ / BBB-
+FixedIncome,RTG_MOODY,Moody's Rating,String,e.g. Aaa / Aa1 / Baa3
+FixedIncome,RTG_FITCH,Fitch Rating,String,e.g. AAA / AA+ / BBB-
+FixedIncome,ISSUE_DT,Issue Date,Date,Bond issue date
+FixedIncome,AMT_OUTSTANDING,Amount Outstanding,Float,Outstanding face value
+# ==================== OPTIONS ====================
+Options,OPT_STRIKE_PX,Strike Price,Float,Option strike price
+Options,OPT_EXPIRE_DT,Expiration Date,Date,Option expiry
+Options,OPT_PUT_CALL,Put/Call,String,P or C
+Options,OPT_UNDL_PX,Underlying Price,Float,Price of underlying
+Options,DELTA,Delta,Float,Option delta
+Options,GAMMA,Gamma,Float,Option gamma
+Options,THETA,Theta,Float,Option theta
+Options,VEGA,Vega,Float,Option vega
+Options,RHO,Rho,Float,Option rho
+Options,OPEN_INT,Open Interest,Integer,Outstanding contracts
+# ==================== INDEX ====================
+Index,INDX_MWEIGHT,Index Member Weight,Float,Weight in index
+Index,INDX_MWEIGHT_HIST,Historical Index Weight,Float,Historical weight
+Index,INDX_MEMBERS,Index Members (bulk),Bulk,List of constituents - use BDS
+Index,NUM_OF_INDEX_MEMBERS,Number of Members,Integer,Count of constituents
+# ==================== TECHNICAL ====================
+Technical,MOV_AVG_5D,5-Day Moving Average,Float,Simple 5-day MA
+Technical,MOV_AVG_10D,10-Day Moving Average,Float,Simple 10-day MA
+Technical,MOV_AVG_20D,20-Day Moving Average,Float,Simple 20-day MA
+Technical,MOV_AVG_50D,50-Day Moving Average,Float,Simple 50-day MA
+Technical,MOV_AVG_100D,100-Day Moving Average,Float,Simple 100-day MA
+Technical,MOV_AVG_200D,200-Day Moving Average,Float,Simple 200-day MA
+Technical,RSI_14D,14-Day RSI,Float,Relative Strength Index (14)
+Technical,RSI_30D,30-Day RSI,Float,Relative Strength Index (30)
+# ==================== ESTIMATES / CONSENSUS ====================
+Estimates,BEST_TARGET_PRICE,Consensus Target Price,Float,Mean analyst target
+Estimates,BEST_TARGET_MEDIAN,Median Target Price,Float,Median analyst target
+Estimates,BEST_EPS,Consensus EPS,Float,Mean consensus EPS
+Estimates,BEST_SALES,Consensus Revenue,Float,Mean consensus revenue
+Estimates,BEST_EBITDA,Consensus EBITDA,Float,Mean consensus EBITDA
+Estimates,BEST_NET_INCOME,Consensus Net Income,Float,Mean consensus net income
+Estimates,BEST_ROE,Consensus ROE,Float,Mean consensus ROE
+Estimates,TOT_ANALYST_REC,Number of Analyst Ratings,Integer,Total recommendations
+Estimates,BEST_ANALYST_RATING,Bloomberg Consensus Rating,Float,1-5 scale (1=Buy)
+# ==================== DATES ====================
+Dates,ANNOUNCEMENT_DT,Earnings Announcement Date,Date,Next earnings date
+Dates,EQY_FUND_DT,Fiscal Year End Date,Date,Company fiscal year end
+Dates,LATEST_ANN_DT_FULL_RECORD,Latest Annual Filing Date,Date,Most recent annual

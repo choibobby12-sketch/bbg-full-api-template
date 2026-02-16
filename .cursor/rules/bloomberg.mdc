@@ -1,0 +1,65 @@
+---
+description: Bloomberg BLPAPI and xbbg coding conventions for this project
+globs: ["**/*.py"]
+---
+
+# Bloomberg Development Conventions
+
+## Environment
+- Bloomberg Terminal or B-PIPE must be running for data access
+- Default connection: localhost:8194
+- Python packages: blpapi, xbbg, pandas, numpy
+
+## Ticker Formats
+- Equities: "TICKER CC Equity" (e.g. "AAPL US Equity", "7974 JT Equity")
+- Indices: "TICKER Index" (e.g. "SPX Index", "INDU Index")
+- Currencies: "PAIR Curncy" (e.g. "EURUSD Curncy")
+- Commodities: "TICKER Comdty" (e.g. "CL1 Comdty")
+- Corporate bonds: "ISSUER CPN MM/DD/YY Corp"
+- Government bonds: "ISSUER CPN MM/DD/YY Govt"
+
+## Bloomberg Services
+- Reference data: //blp/refdata (Request/Response)
+  - ReferenceDataRequest, HistoricalDataRequest, IntradayBarRequest, IntradayTickRequest
+- Market data: //blp/mktdata (Subscription)
+- Market bars: //blp/mktbar (Subscription)
+- Field info: //blp/apiflds (Request/Response)
+- Instrument search: //blp/instruments (Request/Response)
+
+## Coding Patterns
+- Use xbbg (blp.bdp, blp.bdh, blp.bds, blp.bdib) for simple data pulls
+- Use raw blpapi for subscriptions, custom event handling, or performance-critical code
+- Always handle securityError and fieldExceptions in blpapi responses
+- Use blpapi.Name objects instead of strings for repeated element lookups
+- Reuse sessions; don't create/destroy frequently
+- Max 400 fields per reference request, 25 per historical request
+- Securities are split into groups of 10 internally
+
+## Rule of Thumb
+- Use xbbg for “get me prices/fields/history and save a dataframe”.
+- Drop to blpapi for real-time subscriptions or when xbbg can’t express the request or is behaving oddly.
+
+## Data Handling
+- Return pandas DataFrames for tabular data
+- Use datetime index for time series
+- Save outputs to the output/ folder
+- Use CSV format for data export by default
+
+## Error Handling
+- Always check session.start() and session.openService() return values
+- Handle ConnectionError for Bloomberg connection issues
+- Check for securityError element before accessing fieldData
+- Check for fieldExceptions for invalid field mnemonics
+
+## Project Structure
+- docs/ — Bloomberg API documentation and references
+- examples/ — Working example scripts
+- output/ — Data output files
+- Main scripts in project root
+
+## Reference Documentation (in docs/ folder)
+- BLPAPI-Core-Developer-Guide.md — Full API guide with code examples
+- field-reference.csv — 150+ common field mnemonics with descriptions
+- service-schemas.md — Service operations, parameters, response structures
+- blpapi-python-reference.md — Python API class/method reference
+- xbbg-reference.md — xbbg wrapper function reference

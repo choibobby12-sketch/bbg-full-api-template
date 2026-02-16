@@ -1,0 +1,12 @@
+# This repo assumes you have Bloomberg connectivity (Terminal/B-PIPE) and xbbg.
+# If you're using an Anaconda environment, many of these may already be installed.
+pandas>=2.2
+numpy>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+joblib>=1.3
+pyarrow>=12
+xbbg>=0.10
+blpapi>=3.24
+
